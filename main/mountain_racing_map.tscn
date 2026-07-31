@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c8b7f3a2d4e51"]
+
+[ext_resource type="Script" path="res://main/mountain_racing_map.gd" id="1_mrm"]
+
+[node name="MountainRacingMap" type="Node3D"]
+script = ExtResource("1_mrm")

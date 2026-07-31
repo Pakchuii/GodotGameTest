@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://dml2ad3fmf3kc"]
+
+[ext_resource type="Script" uid="uid://cdjhckklmbc3d" path="res://main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://bmhohpr5o382p" path="res://main/sniper_scope.gd" id="3_scope"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.2, 0.25, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.4, 0.45, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font_size = 24
+font_color = Color(1, 0.9, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hp"]
+font_size = 24
+font_color = Color(0.2, 0.9, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_weapon"]
+font_size = 24
+font_color = Color(0.1, 0.7, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ui"]
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_interact"]
+font_size = 20
+font_color = Color(1, 0.85, 0, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node3D" unique_id=71751246]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1426447189]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1491524357]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 15, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1183129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(90, 0.5, 90)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="NorthWall" type="CSGBox3D" parent="." unique_id=374912164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -45)
+use_collision = true
+size = Vector3(90, 4, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="SouthWall" type="CSGBox3D" parent="." unique_id=1499053332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 45)
+use_collision = true
+size = Vector3(90, 4, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="EastWall" type="CSGBox3D" parent="." unique_id=1510111694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 2, 0)
+use_collision = true
+size = Vector3(1, 4, 90)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WestWall" type="CSGBox3D" parent="." unique_id=1693875024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 2, 0)
+use_collision = true
+size = Vector3(1, 4, 90)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Obstacle1" type="CSGBox3D" parent="." unique_id=1040111745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, -5)
+use_collision = true
+size = Vector3(3, 2, 3)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Obstacle2" type="CSGBox3D" parent="." unique_id=1674314009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 4)
+use_collision = true
+size = Vector3(4, 3, 2)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="NorthPartitionLeft" type="CSGBox3D" parent="." unique_id=846042908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2, -15)
+use_collision = true
+size = Vector3(12, 4, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="NorthPartitionRight" type="CSGBox3D" parent="." unique_id=387316617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, -15)
+use_collision = true
+size = Vector3(12, 4, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="SouthPartitionLeft" type="CSGBox3D" parent="." unique_id=1723313167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2, 15)
+use_collision = true
+size = Vector3(12, 4, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="SouthPartitionRight" type="CSGBox3D" parent="." unique_id=721071266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, 15)
+use_collision = true
+size = Vector3(12, 4, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="EastPartition" type="CSGBox3D" parent="." unique_id=1946164479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 0)
+use_collision = true
+size = Vector3(1, 4, 30)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WestPartition" type="CSGBox3D" parent="." unique_id=413167568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, 0)
+use_collision = true
+size = Vector3(1, 4, 30)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="ParkourLow" type="CSGBox3D" parent="." unique_id=653207510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.6, -25)
+use_collision = true
+size = Vector3(3, 1.2, 3)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="ParkourMed" type="CSGBox3D" parent="." unique_id=1371891904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -25)
+use_collision = true
+size = Vector3(3, 1.6, 3)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="ParkourHigh" type="CSGBox3D" parent="." unique_id=1892003996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -25)
+use_collision = true
+size = Vector3(3, 2, 3)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="ObstacleParkourA" type="CSGBox3D" parent="." unique_id=1191393366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 6, -5)
+use_collision = true
+size = Vector3(6, 12, 6)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="ObstacleParkourB" type="CSGBox3D" parent="." unique_id=1297425997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 8, 5)
+use_collision = true
+size = Vector3(6, 16, 6)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="ObstacleParkourC" type="CSGBox3D" parent="." unique_id=554753842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 5, 15)
+use_collision = true
+size = Vector3(6, 10, 6)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Player" parent="." unique_id=1714025356 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00030183792, 0.5032506, 5.6743622e-05)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=279808987]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=304466061]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+text = "SCORE: 0"
+label_settings = SubResource("LabelSettings_score")
+
+[node name="HPLabel" type="Label" parent="UI" unique_id=1861698358]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 200.0
+offset_bottom = 100.0
+text = "HP: 100 / 100"
+label_settings = SubResource("LabelSettings_hp")
+
+[node name="WeaponLabel" type="Label" parent="UI" unique_id=1362256306]
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 250.0
+offset_bottom = 140.0
+text = "RIFLE | 30 / 90"
+label_settings = SubResource("LabelSettings_weapon")
+
+[node name="InstructionLabel" type="Label" parent="UI" unique_id=1985136643]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 350.0
+grow_horizontal = 0
+text = "操作指南:
+WASD / 方向键 : 移动
+鼠标移动 : 视角旋转
+左键 / 右键 : 射击 / 瞄准放大
+双击 V : 第一/第三人称切换
+Q / E : 左右探头 (TPS)
+双击 Shift : 战术滑步 (Dash)
+Shift + Ctrl (或空中Ctrl) : 战术滑铲
+长按 E / G 键 : 换枪 / 丢枪
+F 键 : 处决/蹬墙跳/近战
+R 键 / P 键 : 武器换弹 / 重启关卡
+1 / 2 / 3 / 滚轮 : 切换武器 / 远近视角
+ESC 键 : 释放/捕获鼠标
+U 键 : 打开地图选择菜单"
+label_settings = SubResource("LabelSettings_ui")
+horizontal_alignment = 2
+
+[node name="InteractionLabel" type="Label" parent="UI" unique_id=1921088930]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 45.0
+offset_right = 200.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[长按 E 交换武器]"
+label_settings = SubResource("LabelSettings_interact")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SniperScope" type="Control" parent="UI" unique_id=1172777506]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_scope")
+
+[node name="Crosshair" type="Label" parent="UI" unique_id=1545829797]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1

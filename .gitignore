@@ -1,0 +1,42 @@
+# ==========================================
+# Godot 4.x Official & Project Git Ignore Rules
+# ==========================================
+
+# Godot 4 import cache, build and export artifacts
+.godot/
+*.translation
+*.import
+exports/
+build/
+bin/
+
+# Large External Raw Assets & Zip Downloads
+external_assets/
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.psd
+*.blend1
+
+# Godot temporary files
+*.tmp
+
+# OS & Editor generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.bak
+*.orig
+
+# Visual Studio / VSCode / Antigravity workspace files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Project temporary scratch files
+scratch/
+.gemini/

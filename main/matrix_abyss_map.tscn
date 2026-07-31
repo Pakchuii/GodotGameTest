@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmatrix_abyss_map_001"]
+
+[ext_resource type="Script" path="res://main/matrix_abyss_map.gd" id="1_matrix"]
+
+[node name="MatrixAbyssMap" type="Node3D"]
+script = ExtResource("1_matrix")
